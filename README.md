@@ -1,177 +1,155 @@
-# E-Commerce Backend Application | Java Spring Boot
+# E-Commerce Backend Application — Java & Spring Boot
 
-A RESTful E-Commerce Backend Application built using **Java and Spring Boot**, following a layered architecture to manage users, products, and customer orders.
+[![Java](https://img.shields.io/badge/Java-25-ED8B00?style=flat-square&logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
-The project demonstrates core backend development concepts, including REST API development, separation of concerns, DTO-based data transfer, and database interaction through Spring Data JPA.
+A layered RESTful e-commerce backend built with **Java**, **Spring Boot**, **Spring Data JPA**, **Hibernate**, and **H2**, managing users, products, shopping carts, and customer orders.
 
-## 🚀 Features
-
-- **User Management:** Create, retrieve, update, and manage user information.
-- **Product Management:** Manage product details and product-related operations.
-- **Order Management:** Create and manage customer orders.
-- **RESTful APIs:** Exposes backend functionality through REST endpoints.
-- **Layered Architecture:** Organized into Controller, Service, Repository, and DTO layers.
-- **DTO Pattern:** Separates API request/response objects from entity classes.
-- **API Testing:** All implemented API endpoints tested successfully using Postman.
-
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
-|---|---|
-| Java | Backend programming language |
-| Spring Boot | Backend application framework |
-| Spring Web | REST API development |
-| Spring Data JPA | Database interaction |
-| Hibernate | ORM implementation |
-| Maven | Dependency management and build automation |
-| Postman | REST API testing |
-| [Your Database] | Data persistence |
-
-## 🏗️ Project Architecture
-
-The application follows a layered architecture to maintain clean code, modularity, and separation of responsibilities.
-
-```text
-src/main/java/
-│
-└── com.example.ecommerce/
-    │
-    ├── controller/
-    │   ├── UserController.java
-    │   ├── ProductController.java
-    │   └── OrderController.java
-    │
-    ├── service/
-    │   ├── UserService.java
-    │   ├── ProductService.java
-    │   └── OrderService.java
-    │
-    ├── repository/
-    │   ├── UserRepository.java
-    │   ├── ProductRepository.java
-    │   └── OrderRepository.java
-    │
-    ├── dto/
-    │   └── Request and Response DTOs
-    │
-    ├── entity/
-    │   ├── User.java
-    │   ├── Product.java
-    │   └── Order.java
-    │
-    └── EcommerceApplication.java
-```
-
-### Layer Responsibilities
-
-- **Controller Layer:** Handles incoming HTTP requests and returns API responses.
-- **Service Layer:** Contains business logic and processes application operations.
-- **Repository Layer:** Handles database operations using Spring Data JPA.
-- **DTO Layer:** Transfers data between the client and application without directly exposing entity objects.
-- **Entity Layer:** Represents application data and database entities.
-
-## ⚙️ Getting Started
-
-Follow these steps to run the project locally.
-
-### Prerequisites
-
-Make sure you have installed:
-
-- Java JDK
-- Maven
-- IntelliJ IDEA or any Java IDE
-- Postman
-- A compatible database
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-```
-
-### 2. Navigate to the Project
-
-```bash
-cd YOUR_REPOSITORY
-```
-
-### 3. Configure Database
-
-Update your `application.properties` file with your database credentials.
-
-```properties
-spring.datasource.url=jdbc:your_database_url
-spring.datasource.username=your_username
-spring.datasource.password=your_password
-
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-```
-
-Replace the configuration values with your actual database settings.
-
-### 4. Run the Application
-
-Using Maven:
-
-```bash
-mvn spring-boot:run
-```
-
-Or run the main application class from your IDE.
-
-The application will start on:
-
-```text
-http://localhost:8080
-```
-
-## 🧪 API Testing
-
-All implemented REST API endpoints have been tested using **Postman** to verify their functionality.
-
-The application supports API operations for:
-
-- User Management
-- Product Management
-- Order Management
-
-You can test the endpoints by sending HTTP requests to the application's local server.
-
-## 📚 Key Concepts Demonstrated
-
-Through this project, I gained practical experience with:
-
-- Building RESTful APIs using Spring Boot.
-- Implementing layered backend architecture.
-- Understanding Controller-Service-Repository communication.
-- Using Spring Data JPA for database operations.
-- Working with DTOs for request and response handling.
-- Organizing backend code for maintainability.
-- Testing REST APIs using Postman.
-
-## 🔮 Future Enhancements
-
-Planned improvements to make the application more production-ready:
-
-- Spring Security with JWT authentication and authorization.
-- Role-Based Access Control (RBAC).
-- Input validation and centralized exception handling.
-- Product search, filtering, and pagination.
-- Order status and inventory management.
-- Redis caching.
-- Unit and integration testing.
-- Docker containerization and cloud deployment.
-
-## 👨‍💻 Author
-
-**Arya Pandey**
-
-- GitHub: [arya2919](https://github.com/arya2919)
-- LinkedIn: [aryapandey295](https://www.linkedin.com/in/aryapandey295/)
-- Portfolio: [Visit Portfolio](https://arya2919.github.io/arya-portfolio)
+> For a distributed microservices evolution of this domain (Kafka, Redis, Elasticsearch, PostgreSQL, Kubernetes, and k6 benchmarks), see [FlashCart](https://github.com/arya2919/flashcart).
 
 ---
 
-⭐ If you find this project useful, feel free to explore the repository!
+## Features
+
+- **User Management:** Create, list, fetch by ID, and update user accounts with embedded address details.
+- **Product Catalog:** Create, list, update, delete, and keyword-search products.
+- **Shopping Cart:** Add items, list cart contents, and remove items per user (`X-User-ID` header).
+- **Order Placement:** Convert a user's cart into a persisted order with line items and order status tracking.
+- **Layered Architecture:** Clean separation across `controller`, `service`, `repository`, `model`, and `dto` packages.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Client[REST Client / Postman] --> Controllers[Controllers<br/>User · Product · Cart · Order]
+    Controllers --> Services[Services<br/>Business Logic & DTO Mapping]
+    Services --> Repositories[Spring Data JPA Repositories]
+    Repositories --> DB[(H2 In-Memory Database)]
+```
+
+---
+
+## Project Structure
+
+```text
+src/main/java/com/app/ecom/
+├── EcomApplication.java
+├── User.java
+├── controller/
+│   ├── CartController.java
+│   ├── OrderController.java
+│   ├── ProductController.java
+│   └── UserController.java
+├── dto/
+│   ├── AddressDTO.java
+│   ├── CartItemRequest.java
+│   ├── OrderItemDTO.java
+│   ├── OrderResponse.java
+│   ├── ProductRequest.java
+│   ├── ProductResponse.java
+│   ├── UserRequest.java
+│   └── UserResponse.java
+├── model/
+│   ├── Address.java
+│   ├── CartItem.java
+│   ├── Order.java
+│   ├── OrderItem.java
+│   ├── OrderStatus.java
+│   ├── Product.java
+│   └── UserRole.java
+├── repository/
+│   ├── CartItemRepository.java
+│   ├── OrderRepository.java
+│   ├── ProductRepository.java
+│   └── UserRepository.java
+└── service/
+    ├── CartService.java
+    ├── OrderService.java
+    ├── ProductService.java
+    └── UserService.java
+```
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Language | Java (`25` configured in `pom.xml`) |
+| Framework | Spring Boot (`4.1.2`), Spring Web MVC |
+| Persistence | Spring Data JPA, Hibernate, H2 Database |
+| Utilities & Observability | Lombok, Spring Boot Actuator |
+| Build Tool | Maven (`./mvnw`) |
+
+---
+
+## API Endpoints
+
+### Users (`/api/users`)
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/users` | List all users |
+| `GET` | `/api/users/{id}` | Get user by ID |
+| `POST` | `/api/users` | Create a new user |
+| `PUT` | `/api/users/{id}` | Update user by ID |
+
+### Products (`/api/products`)
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/products` | List all products |
+| `GET` | `/api/products/search?keyword=...` | Search products by keyword |
+| `POST` | `/api/products` | Create a product |
+| `PUT` | `/api/products/{id}` | Update a product |
+| `DELETE` | `/api/products/{id}` | Delete a product |
+
+### Cart (`/api/cart`)
+| Method | Endpoint | Headers | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/cart` | `X-User-ID` | Retrieve user's cart items |
+| `POST` | `/api/cart` | `X-User-ID` | Add item to cart |
+| `DELETE` | `/api/cart/items/{productId}` | `X-User-ID` | Remove product from cart |
+
+### Orders (`/api/orders`)
+| Method | Endpoint | Headers | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/orders` | `X-User-ID` | Create an order from the user's cart |
+
+---
+
+## Local Development Setup
+
+### Prerequisites
+- JDK 25 (per `pom.xml`; or update `<java.version>` to `21` if targeting LTS)
+- Maven 3.9+ (or included `./mvnw`)
+
+### Run Locally
+
+```bash
+./mvnw spring-boot:run
+```
+
+The API runs on `http://localhost:8080`.
+
+### Run Tests
+
+```bash
+./mvnw test
+```
+
+---
+
+## Known Limitations & Planned Improvements
+
+- **Test Coverage:** Currently contains only the default context-load test (`EcomApplicationTests`); unit and MockMvc integration tests for services and controllers are planned.
+- **Package Hygiene:** `User.java` currently resides in `com.app.ecom` instead of `com.app.ecom.model`.
+- **Configuration:** `application.yml` indentation for `spring.datasource.url` and `management` needs alignment.
+- **Validation & Security:** Add Bean Validation (`@Valid`), centralized `@RestControllerAdvice` error handling, and JWT authentication.
+
+---
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
